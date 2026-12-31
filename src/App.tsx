@@ -16,7 +16,7 @@ import { PAGES } from './lib/memories';
 // Timezone: Indian Standard Time (IST)
 
 const TARGET_DATE = '2026-12-31';
-const TARGET_TIME = '15:49:00';
+const TARGET_TIME = '24:00:00';
 
 // =============================================
 

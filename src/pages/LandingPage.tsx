@@ -187,7 +187,7 @@ export function LandingPage({
 
             <p className="mx-auto mt-10 max-w-md font-body text-blush-100/70">
 
-              When the clock strikes midnight, this page turns into fireworks and your New Year wish. Stay right here, love.
+              When the clock strikes midnight, this page turns into fireworks and your New Year wish. Stay right here, bacchi.
 
             </p>
 
