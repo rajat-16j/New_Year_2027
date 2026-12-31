@@ -1,5 +1,5 @@
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import {
@@ -21,18 +21,13 @@ import { FireworksCanvas } from '../components/FireworksCanvas';
 import { PAGES } from '../lib/memories';
 
 // =============================================
-// MANUAL DATE & TIME CONFIGURATION
+// PROPS FROM APP.TSX
 // =============================================
 
-const TARGET_DATE = '2026-12-31';
-const TARGET_TIME = '24:00:00';
-
-// Indian Standard Time
-const TARGET_TIMESTAMP = new Date(
-  `${TARGET_DATE}T${TARGET_TIME}+05:30`
-).getTime();
-
-// =============================================
+interface LandingPageProps {
+  now: number;
+  target: number;
+}
 
 const pageIcons = [Moon, Flower2, Film, Star];
 
@@ -70,40 +65,21 @@ function TimeUnit({
 // LANDING PAGE
 // =============================================
 
-export function LandingPage() {
+export function LandingPage({
+  now,
+  target,
+}: LandingPageProps) {
 
-  const [now, setNow] = useState(() => Date.now());
-
-  // Controls memory card visibility
+  // Show memory cards after button click
   const [showMemoryOptions, setShowMemoryOptions] = useState(false);
 
-  // Countdown updates
-  useEffect(() => {
-
-    const timer = setInterval(() => {
-      setNow(Date.now());
-    }, 250);
-
-    return () => clearInterval(timer);
-
-  }, []);
-
-  // =============================================
-  // COUNTDOWN CALCULATION
-  // =============================================
-
-  const target = TARGET_TIMESTAMP;
-
+  // Countdown calculation
   const diff = target - now;
 
   const celebrated = diff <= 0;
 
   const timeLeft = {
-
-    days: Math.max(
-      0,
-      Math.floor(diff / 86400000)
-    ),
+    days: Math.max(0, Math.floor(diff / 86400000)),
 
     hours: Math.max(
       0,
@@ -119,34 +95,23 @@ export function LandingPage() {
       0,
       Math.floor(diff / 1000) % 60
     ),
-
   };
 
-  // =============================================
-  // TARGET DATE LABEL
-  // =============================================
-
+  // Target date display in IST
   const targetLabel = useMemo(
-
-    () => new Intl.DateTimeFormat('en-IN', {
-
-      weekday: 'long',
-      month: 'long',
-      day: 'numeric',
-      year: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-      timeZone: 'Asia/Kolkata',
-
-    }).format(target),
+    () =>
+      new Intl.DateTimeFormat('en-IN', {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: 'Asia/Kolkata',
+      }).format(target),
 
     [target]
-
   );
-
-  // =============================================
-  // MAIN UI
-  // =============================================
 
   return (
 
@@ -168,25 +133,23 @@ export function LandingPage() {
         <FireworksCanvas active={celebrated} />
       )}
 
-      {/* Main content stays above background effects */}
-
       <main className="relative z-[60] pointer-events-auto mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-4 py-24 text-center sm:px-6">
 
         {/* =====================================
-            BEFORE COUNTDOWN
+            BEFORE COUNTDOWN ENDS
         ===================================== */}
 
         {!celebrated ? (
 
-          <>
+          <div className="w-full animate-fade-in">
 
-            <p className="animate-fade-in font-script text-4xl text-blush-300 sm:text-5xl">
+            <p className="font-script text-4xl text-blush-300 sm:text-5xl">
 
               Something magical happens in...
 
             </p>
 
-            <h1 className="mt-3 animate-fade-in font-display text-2xl text-blush-100/90 sm:text-3xl">
+            <h1 className="mt-3 font-display text-2xl text-blush-100/90 sm:text-3xl">
 
               {targetLabel}
 
@@ -198,7 +161,7 @@ export function LandingPage() {
 
             {/* Countdown */}
 
-            <div className="mt-10 flex animate-fade-in items-start gap-3 sm:gap-5">
+            <div className="mt-10 flex items-start justify-center gap-3 sm:gap-5">
 
               <TimeUnit
                 value={timeLeft.days}
@@ -222,69 +185,23 @@ export function LandingPage() {
 
             </div>
 
-            <p className="mt-10 max-w-md animate-fade-in font-body text-blush-100/70">
+            <p className="mx-auto mt-10 max-w-md font-body text-blush-100/70">
 
               When the clock strikes midnight, this page turns into fireworks and your New Year wish. Stay right here, love.
 
             </p>
 
-            {/* Memory cards */}
+            {/* No memory cards or navigation before countdown */}
 
-            <div className="mt-10 grid w-full max-w-2xl grid-cols-1 gap-3 animate-fade-in sm:grid-cols-2">
-
-              {PAGES.map((p, idx) => {
-
-                const Icon = pageIcons[
-                  idx % pageIcons.length
-                ];
-
-                return (
-
-                  <Link
-                    key={p.id}
-                    to={`/${p.id}`}
-                    className="group flex items-center justify-between gap-3 rounded-2xl border border-blush-300/25 bg-midnight-800/60 px-5 py-4 text-left backdrop-blur transition-all hover:scale-[1.02] hover:border-blush-300/60"
-                  >
-
-                    <span className="flex items-center gap-3">
-
-                      <Icon className="h-5 w-5 text-blush-300" />
-
-                      <span>
-
-                        <span className="block font-body font-semibold text-blush-100">
-                          {p.heading}
-                        </span>
-
-                        <span className="block text-xs text-blush-100/60">
-                          {p.subtitle}
-                        </span>
-
-                      </span>
-
-                    </span>
-
-                    <span className="text-2xl">
-                      {p.emoji}
-                    </span>
-
-                  </Link>
-
-                );
-
-              })}
-
-            </div>
-
-          </>
+          </div>
 
         ) : (
 
           /* =====================================
-             AFTER COUNTDOWN
+             AFTER COUNTDOWN ENDS
           ===================================== */
 
-          <div className="relative z-[60] w-full pointer-events-auto animate-fade-in">
+          <div className="relative z-[60] w-full animate-fade-in pointer-events-auto">
 
             {/* Midnight heading */}
 
@@ -298,7 +215,7 @@ export function LandingPage() {
 
             </p>
 
-            {/* New Year greeting */}
+            {/* Happy New Year */}
 
             <h1 className="font-display text-5xl leading-tight text-blush-200 drop-shadow-[0_0_25px_rgba(244,67,126,0.35)] sm:text-7xl">
 
@@ -330,7 +247,7 @@ export function LandingPage() {
 
             </p>
 
-            {/* Relive our memories button */}
+            {/* Relive memories button */}
 
             {!showMemoryOptions && (
 
@@ -338,9 +255,7 @@ export function LandingPage() {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    setShowMemoryOptions(true);
-                  }}
+                  onClick={() => setShowMemoryOptions(true)}
                   className="relative z-[70] flex cursor-pointer items-center gap-2 rounded-full bg-blush-500 px-6 py-3 font-medium text-white shadow-lg shadow-blush-500/30 transition-all duration-300 hover:scale-105 hover:brightness-110 active:scale-95 pointer-events-auto"
                 >
 
@@ -355,7 +270,7 @@ export function LandingPage() {
             )}
 
             {/* =================================
-                MEMORY CARDS
+                MEMORY CARDS AFTER CLICK
             ================================= */}
 
             {showMemoryOptions && (
@@ -383,15 +298,11 @@ export function LandingPage() {
                         <span>
 
                           <span className="block font-body font-semibold text-blush-100">
-
                             {p.heading}
-
                           </span>
 
                           <span className="block text-xs text-blush-100/60">
-
                             {p.subtitle}
-
                           </span>
 
                         </span>
