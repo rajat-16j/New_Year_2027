@@ -25,7 +25,7 @@ import { PAGES } from '../lib/memories';
 // =============================================
 
 const TARGET_DATE = '2026-12-31';
-const TARGET_TIME = '13:11:00';
+const TARGET_TIME = '24:00:00';
 
 // Indian Standard Time
 const TARGET_TIMESTAMP = new Date(
