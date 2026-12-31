@@ -114,7 +114,7 @@ export const PAGES: MemoryPage[] = [
       },
       {
         id: 'vid-2',
-        title: 'Gusssaaaaaa',
+        title: 'Born Fire ❌ Bauni Fire ✅',
         kind: 'video',
         url: '/memories/sorry.mp4',
         note: 'ye gussail Katili Aankheinnn se hume na dekho, hhume dar lagta haiiii , sorryyryryryryr',

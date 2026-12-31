@@ -261,7 +261,7 @@ export function LandingPage({
 
                   <Sparkles className="h-5 w-5" />
 
-                  Relive our memories
+                  Relive some memories
 
                 </button>
 
